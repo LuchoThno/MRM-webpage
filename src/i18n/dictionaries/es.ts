@@ -100,7 +100,7 @@ const es = {
       "Apoyamos de forma frecuente la recalada de naves y cruceros en los principales puertos de Chile: logística de tripulación, abastecimiento a bordo y apoyo técnico a flote, sumado a nuestra capacidad submarina.",
     coverageLabel: "Cobertura nacional",
     coverageValue: "Servicio frecuente en los principales puertos de Chile",
-    coverageNote: "Valparaíso, San Antonio, Talcahuano, Puerto Montt y Punta Arenas, entre otros.",
+    coverageNote: "Mejillones, Valparaíso, San Antonio, Quintero, Talcahuano, San Vicente, Coronel, Puerto Montt y Punta Arenas, entre otros.",
     pillars: ["Punto de contacto 24/7", "Proveedores locales verificados", "ROV y logística en la misma recalada"],
     viewService: "Ver detalle"
   },
@@ -108,14 +108,44 @@ const es = {
     eyebrow: "Cobertura nacional",
     title: "Presencia estratégica en nodos marítimos clave de Chile.",
     description:
-      "Desde Punta Arenas desplegamos servicios submarinos y logísticos en los principales puertos y zonas acuícolas de Chile.",
+      "Desde Punta Arenas desplegamos servicios submarinos y logísticos en los principales puertos y zonas acuícolas de Chile: Mejillones, la Región de Valparaíso, la Región del Biobío, Los Lagos y Magallanes.",
     lines: [
       { label: "Servicios submarinos", text: "Inspección ROV, cascos, survey y monitoreo ambiental." },
       { label: "Logística marítima", text: "Cruceros, tripulación, abastecimiento y apoyo a flote." }
     ],
     badgeEyebrow: "Presencia operativa",
     badgeTitle: "Cobertura nacional",
-    mapAlt: "Mapa de Chile con las zonas de cobertura de MRM"
+    mapAlt: "Mapa de Chile con las zonas de cobertura de MRM",
+    zonesLabel: "Zonas de operación",
+    portsLabel: "Puertos",
+    baseLabel: "Base",
+    zones: {
+      mejillones: {
+        name: "Mejillones",
+        region: "II Región de Antofagasta",
+        description: "Bahía de Mejillones: terminales de graneles, GNL y carga general del norte."
+      },
+      valparaiso: {
+        name: "V Región",
+        region: "Región de Valparaíso",
+        description: "Valparaíso, San Antonio y la bahía de Quintero: carga, cruceros y terminales energéticos."
+      },
+      biobio: {
+        name: "VIII Región",
+        region: "Región del Biobío",
+        description: "Bahías de Concepción y San Vicente, y el Golfo de Arauco."
+      },
+      "los-lagos": {
+        name: "Puerto Montt",
+        region: "Región de Los Lagos",
+        description: "Puerto y zona acuícola del seno de Reloncaví."
+      },
+      magallanes: {
+        name: "Punta Arenas",
+        region: "Región de Magallanes",
+        description: "Base de operaciones de MRM y puerta de entrada a los canales australes."
+      }
+    }
   },
   process: {
     eyebrow: "Proceso de trabajo",
