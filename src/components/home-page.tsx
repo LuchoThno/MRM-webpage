@@ -4,14 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Anchor,
   ArrowRight,
   Bot,
   Clock3,
   Gauge,
   MonitorPlay,
-  Ship,
-  Waves,
   Camera,
   CheckCircle2,
   ClipboardList,
@@ -27,8 +24,8 @@ import {
 import { useEffect, useState, type FormEvent } from "react";
 
 import type { ServiceCard } from "@/data/content";
-import { regionPaths } from "@/data/map-regions";
-import { contactInfo, getServiceIcon, operationZones, projectToMap, type OperationZone } from "@/data/site";
+import { CoverageSection } from "@/components/coverage-section";
+import { contactInfo, getServiceIcon } from "@/data/site";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -98,8 +95,6 @@ export function HomePage({ locale, dict, services }: HomePageProps) {
   const subseaServices = services.filter((service) => service.category === "subsea");
   const logisticsServices = services.filter((service) => service.category === "logistics");
   const t = dict.contact;
-  const [activeZoneId, setActiveZoneId] = useState<OperationZone["id"]>("biobio");
-  const activeZone = operationZones.find((zone) => zone.id === activeZoneId) ?? operationZones[0];
   const [formStatus, setFormStatus] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -591,177 +586,7 @@ export function HomePage({ locale, dict, services }: HomePageProps) {
             imageClassName="object-[center_42%]"
             overlayClassName="bg-[linear-gradient(180deg,rgba(2,9,20,0.94),rgba(2,9,20,0.74)_40%,rgba(2,9,20,0.92))]"
           />
-          <div className="relative z-10 grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <div>
-              <SectionHeading
-                eyebrow={dict.coverage.eyebrow}
-                title={dict.coverage.title}
-                description={dict.coverage.description}
-              />
-              <ul className="mt-8 space-y-3">
-                {dict.coverage.lines.map((line, index) => {
-                  const LineIcon = index === 0 ? Waves : Ship;
-                  return (
-                    <li key={line.label} className="flex items-start gap-3">
-                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[rgba(240,179,35,0.08)] text-[var(--gold-soft)]">
-                        <LineIcon size={17} strokeWidth={1.8} aria-hidden="true" />
-                      </span>
-                      <p className="text-sm leading-6 text-slate-300/85">
-                        <span className="font-medium text-white">{line.label}:</span> {line.text}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-10">
-                <p className="text-xs uppercase tracking-[0.32em] text-[var(--gold-soft)]">{dict.coverage.zonesLabel}</p>
-                <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={dict.coverage.zonesLabel}>
-                  {operationZones.map((zone) => {
-                    const isActive = zone.id === activeZone.id;
-                    return (
-                      <button
-                        key={zone.id}
-                        type="button"
-                        onClick={() => setActiveZoneId(zone.id)}
-                        aria-pressed={isActive}
-                        className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.18em] transition ${
-                          isActive
-                            ? "border-[rgba(240,179,35,0.6)] bg-[rgba(240,179,35,0.14)] text-white"
-                            : "border-white/10 bg-white/[0.03] text-slate-300/80 hover:border-white/25 hover:text-white"
-                        }`}
-                      >
-                        {dict.coverage.zones[zone.id].name}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="mt-5 rounded-[1.25rem] border border-white/10 bg-[rgba(7,21,36,0.72)] p-5 backdrop-blur-sm">
-                  <p className="text-sm font-medium text-white">
-                    {dict.coverage.zones[activeZone.id].region}
-                    {activeZone.isBase ? (
-                      <span className="ml-2 rounded-full border border-[rgba(240,179,35,0.4)] px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.2em] text-[var(--gold-soft)]">
-                        {dict.coverage.baseLabel}
-                      </span>
-                    ) : null}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-300/80">{dict.coverage.zones[activeZone.id].description}</p>
-                  <p className="mt-4 text-[0.65rem] uppercase tracking-[0.28em] text-slate-400">{dict.coverage.portsLabel}</p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {activeZone.ports.map((port) => (
-                      <li
-                        key={port.name}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-200"
-                      >
-                        <Anchor size={12} strokeWidth={1.8} className="text-[var(--gold-soft)]" aria-hidden="true" />
-                        {port.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-panel rounded-[2rem] p-6">
-              <div className="relative h-[460px] overflow-hidden rounded-[1.6rem] sm:h-[520px] border border-white/10 bg-[linear-gradient(180deg,#0c2445,#061223)]">
-                <div className="absolute left-5 top-5 z-10 max-w-[16rem] overflow-hidden rounded-[1.25rem] border border-[rgba(240,179,35,0.18)] bg-[linear-gradient(180deg,rgba(7,21,36,0.96),rgba(7,21,36,0.82))] px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-md">
-                  <div className="absolute inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,var(--gold),rgba(240,179,35,0.18))]" />
-                  <p className="pl-3 text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-[var(--gold-soft)]">
-                    {dict.coverage.badgeEyebrow}
-                  </p>
-                  <p className="pl-3 pt-1 text-sm font-medium tracking-[0.08em] text-white">
-                    {dict.coverage.badgeTitle}
-                  </p>
-                </div>
-                <div className="absolute inset-x-2 bottom-4 top-24 flex items-center justify-center sm:inset-8">
-                  <div className="relative aspect-square w-full max-w-[28.5rem]">
-                    <Image
-                      src="/cl.svg"
-                      alt={dict.coverage.mapAlt}
-                      fill
-                      sizes="(max-width: 1024px) 80vw, 456px"
-                      className="object-contain opacity-95"
-                    />
-                    <svg
-                      viewBox="0 0 1000 1000"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                      aria-hidden="true"
-                    >
-                      {operationZones.map((zone) =>
-                        zone.regionCode ? (
-                          <path
-                            key={zone.id}
-                            d={regionPaths[zone.regionCode]}
-                            className="transition-[fill,fill-opacity,stroke-opacity] duration-300"
-                            fill="#f0b323"
-                            fillOpacity={zone.id === activeZone.id ? 0.75 : 0.32}
-                            stroke="#f7d27a"
-                            strokeOpacity={zone.id === activeZone.id ? 0.9 : 0.4}
-                            strokeWidth={0.8}
-                          />
-                        ) : null
-                      )}
-                    </svg>
-                    {activeZone.ports.map((port) => {
-                      const position = projectToMap(port.lat, port.lng);
-                      return (
-                        <span
-                          key={port.name}
-                          title={port.name}
-                          className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]"
-                          style={position}
-                        />
-                      );
-                    })}
-                    {operationZones.map((zone, index) => {
-                      const position = projectToMap(zone.pin.lat, zone.pin.lng);
-                      const isActive = zone.id === activeZone.id;
-                      const zoneText = dict.coverage.zones[zone.id];
-                      return (
-                        <motion.div
-                          key={zone.id}
-                          initial={{ opacity: 0.3, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: index * 0.08 }}
-                          className={`absolute -translate-x-1/2 -translate-y-1/2 ${isActive ? "z-20" : "z-10"}`}
-                          style={position}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setActiveZoneId(zone.id)}
-                            aria-pressed={isActive}
-                            aria-label={`${zoneText.name} · ${zoneText.region}`}
-                            className="group relative block"
-                          >
-                            {isActive ? (
-                              <span className="absolute -left-1 -top-1 h-6 w-6 animate-ping rounded-full bg-[rgba(240,179,35,0.22)] motion-reduce:animate-none" />
-                            ) : null}
-                            <span
-                              className={`relative block rounded-full border shadow-[0_0_24px_rgba(240,179,35,0.34)] transition ${
-                                zone.isBase ? "border-white bg-white" : "border-white/60 bg-[var(--gold)]"
-                              } ${isActive ? "h-4 w-4" : "h-3 w-3 group-hover:h-4 group-hover:w-4"}`}
-                            />
-                            <span
-                              className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-3 py-1 text-left backdrop-blur-sm transition ${
-                                zone.labelSide === "left" ? "right-6 text-right" : "left-6"
-                              } ${isActive ? "border-[rgba(240,179,35,0.5)] bg-[#071524]" : "border-white/10 bg-[#071524]/85"}`}
-                            >
-                              <span className="block text-[0.6rem] uppercase tracking-[0.18em] text-white sm:text-[0.66rem] sm:tracking-[0.22em]">
-                                {zoneText.name}
-                              </span>
-                              <span className="block text-[0.55rem] tracking-[0.08em] text-slate-400">
-                                {zone.ports.length > 1 ? `${zone.ports.length} ${dict.coverage.portsLabel.toLowerCase()}` : zoneText.region}
-                              </span>
-                            </span>
-                          </button>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <CoverageSection dict={dict.coverage} />
         </section>
 
         <section className="relative mx-auto max-w-7xl overflow-hidden px-6 py-24 md:px-8">
