@@ -107,44 +107,19 @@ const en: Dictionary = {
   coverage: {
     eyebrow: "Nationwide coverage",
     title: "Strategic presence at Chile’s key maritime hubs.",
-    description:
-      "From Punta Arenas we deploy subsea and logistics services across Chile's main ports and aquaculture regions: Mejillones, the Valparaíso Region, the Biobío Region, Los Lagos and Magallanes.",
-    lines: [
-      { label: "Subsea services", text: "ROV inspection, hulls, surveys and environmental monitoring." },
-      { label: "Marine logistics", text: "Cruise ships, crew, ship supply and afloat support." }
-    ],
-    badgeEyebrow: "Operational presence",
-    badgeTitle: "Nationwide coverage",
-    mapAlt: "Map of Chile showing MRM coverage areas",
+    description: "From our base in Punta Arenas we operate in the country's main ports.",
+    mapAlt: "Map of Chile showing MRM operation zones",
     zonesLabel: "Operation zones",
-    portsLabel: "Ports",
+    zonesWord: "zones",
+    portSingular: "port",
+    portPlural: "ports",
     baseLabel: "Base",
     zones: {
-      mejillones: {
-        name: "Mejillones",
-        region: "Antofagasta Region (II)",
-        description: "Mejillones Bay: bulk, LNG and general cargo terminals in northern Chile."
-      },
-      valparaiso: {
-        name: "Region V",
-        region: "Valparaíso Region",
-        description: "Valparaíso, San Antonio and Quintero Bay: cargo, cruise calls and energy terminals."
-      },
-      biobio: {
-        name: "Region VIII",
-        region: "Biobío Region",
-        description: "Concepción and San Vicente bays, and the Gulf of Arauco."
-      },
-      "los-lagos": {
-        name: "Puerto Montt",
-        region: "Los Lagos Region",
-        description: "Port and aquaculture hub on the Reloncaví Sound."
-      },
-      magallanes: {
-        name: "Punta Arenas",
-        region: "Magallanes Region",
-        description: "MRM's operations base and gateway to the southern channels."
-      }
+      mejillones: { name: "Mejillones", region: "Antofagasta Region" },
+      valparaiso: { name: "Region V", region: "Valparaíso Region" },
+      biobio: { name: "Region VIII", region: "Biobío Region" },
+      "los-lagos": { name: "Puerto Montt", region: "Los Lagos Region" },
+      magallanes: { name: "Punta Arenas", region: "Magallanes Region" }
     }
   },
   process: {
