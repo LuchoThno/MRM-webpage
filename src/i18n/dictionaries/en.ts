@@ -100,7 +100,7 @@ const en: Dictionary = {
       "We regularly support port calls by vessels and cruise ships in Chile's main ports: crew logistics, ship supply and afloat technical support, backed by our subsea capability.",
     coverageLabel: "Nationwide coverage",
     coverageValue: "Frequent service in Chile's main ports",
-    coverageNote: "Valparaíso, San Antonio, Talcahuano, Puerto Montt and Punta Arenas, among others.",
+    coverageNote: "Mejillones, Valparaíso, San Antonio, Quintero, Talcahuano, San Vicente, Coronel, Puerto Montt and Punta Arenas, among others.",
     pillars: ["24/7 point of contact", "Vetted local suppliers", "ROV and logistics in the same port call"],
     viewService: "View details"
   },
@@ -108,14 +108,44 @@ const en: Dictionary = {
     eyebrow: "Nationwide coverage",
     title: "Strategic presence at Chile’s key maritime hubs.",
     description:
-      "From Punta Arenas we deploy subsea and logistics services across Chile's main ports and aquaculture regions.",
+      "From Punta Arenas we deploy subsea and logistics services across Chile's main ports and aquaculture regions: Mejillones, the Valparaíso Region, the Biobío Region, Los Lagos and Magallanes.",
     lines: [
       { label: "Subsea services", text: "ROV inspection, hulls, surveys and environmental monitoring." },
       { label: "Marine logistics", text: "Cruise ships, crew, ship supply and afloat support." }
     ],
     badgeEyebrow: "Operational presence",
     badgeTitle: "Nationwide coverage",
-    mapAlt: "Map of Chile showing MRM coverage areas"
+    mapAlt: "Map of Chile showing MRM coverage areas",
+    zonesLabel: "Operation zones",
+    portsLabel: "Ports",
+    baseLabel: "Base",
+    zones: {
+      mejillones: {
+        name: "Mejillones",
+        region: "Antofagasta Region (II)",
+        description: "Mejillones Bay: bulk, LNG and general cargo terminals in northern Chile."
+      },
+      valparaiso: {
+        name: "Region V",
+        region: "Valparaíso Region",
+        description: "Valparaíso, San Antonio and Quintero Bay: cargo, cruise calls and energy terminals."
+      },
+      biobio: {
+        name: "Region VIII",
+        region: "Biobío Region",
+        description: "Concepción and San Vicente bays, and the Gulf of Arauco."
+      },
+      "los-lagos": {
+        name: "Puerto Montt",
+        region: "Los Lagos Region",
+        description: "Port and aquaculture hub on the Reloncaví Sound."
+      },
+      magallanes: {
+        name: "Punta Arenas",
+        region: "Magallanes Region",
+        description: "MRM's operations base and gateway to the southern channels."
+      }
+    }
   },
   process: {
     eyebrow: "How we work",
